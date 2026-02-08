@@ -1,10 +1,11 @@
 [package]
-name = "group_files_cli"
+name = "group-files-cli"
 version = "0.1.0"
-edition = "2021"
+edition.workspace = true
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-clap = "4.4.8"
-group_files_lib = { path = "../group-files-lib" }
+group-files = { path = "../group-files" }
+
+clap = { version = "4.5.57", features = ["cargo"]}

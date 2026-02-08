@@ -1,6 +1,6 @@
 [workspace]
+resolver = "3"
+members = ["group-files", "group-files-cli"]
 
-members = [
-    "group-files-cli",
-    "group-files-lib",
-]
+[workspace.package]
+edition = "2024"

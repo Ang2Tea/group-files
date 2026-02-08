@@ -1,25 +1,42 @@
-mod commands;
-
-use group_files_lib::builders::standart_builder::SortingFielsBuilder;
-use commands::sort::SortArgs;
+use clap::{arg, builder::OsStr, command};
+use group_files::{
+    App,
+    outbound::{
+        file_provider::DefaultFileProvider, group_files::ExtensionGroupFiles,
+        name_transformation::DefaultNameTransformation,
+    },
+};
 
 fn main() {
-    let args = SortArgs::new();
+    let matches = command!()
+        .arg(
+            arg!([input] "Set input")
+                .required(false)
+                .default_value(OsStr::from(".")),
+        )
+        .arg(
+            arg!(
+                -o --output <DIR> "Set output directory"
+            )
+            .required(false)
+            .default_value(OsStr::from(".")),
+        )
+        .get_matches();
 
-    let app = match SortingFielsBuilder::new()
-    .set_input(args.input)
-    .set_output(args.output)
-    .set_force(args.force)
-    .set_show_hidden(args.show_hidden)
-    .build() {
-        Ok(r) => r,
-        Err(e) => {
-            println!("{}", e);
-            return;
+    let name_transformation = DefaultNameTransformation;
+    let file_provider = DefaultFileProvider;
+    let group_files = ExtensionGroupFiles;
+
+    let app = App::new(name_transformation, file_provider, group_files);
+
+    let input = matches.get_one::<String>("input");
+    let output = matches.get_one::<String>("output");
+
+    if let (Some(input), Some(output)) = (input, output) {
+        if let Err(e) = app.group_files(input, output) {
+            eprintln!("{}", e)
         }
-    };
-
-    if let Err(e) = app.sort() {
-        println!("{}", e)
+    } else {
+        panic!("Not found parameters")
     }
 }
