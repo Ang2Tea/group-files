@@ -23,12 +23,7 @@ pub struct GroupArgs {
     pub same_content: SameContent,
 
     /// Шаблон имени дубликата: {name}, {stem}, {ext}, {num}
-    #[arg(
-        long,
-        default_value = "duplicate_{name}",
-        value_name = "TEMPLATE",
-        value_parser = parse_template
-    )]
+    #[arg(long, default_value = "duplicate_{name}", value_name = "TEMPLATE")]
     pub duplicate_name: String,
 
     /// Показать план, ничего не перемещая
@@ -59,14 +54,4 @@ impl From<SameContent> for group_files_core::SameContentStrategy {
             SameContent::Skip => Self::Skip,
         }
     }
-}
-
-fn parse_template(value: &str) -> Result<String, String> {
-    if !value.contains("{name}") && !value.contains("{stem}") {
-        return Err("шаблон должен содержать {name} или {stem}".into());
-    }
-    if value.contains(['/', '\\']) {
-        return Err("шаблон не должен содержать разделители пути".into());
-    }
-    Ok(value.to_owned())
 }
