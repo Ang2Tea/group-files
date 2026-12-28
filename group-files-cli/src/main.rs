@@ -10,7 +10,7 @@ use group_files_core::App;
 use group_files_outbound::{
     file_provider::LocalFileProvider,
     group_files::{
-        creation_date_group_files::{CreationDateGroupFiles, DatePeriod},
+        creation_date_group_files::CreationDateGroupFiles,
         extension_group_files::ExtensionGroupFiles,
     },
     name_transformation::TemplateNameTransformation,
@@ -33,13 +33,13 @@ fn main() -> Result<(), Box<dyn Error>> {
             let strategy: &dyn GroupFileStrategy = match args.by {
                 GroupBy::Extension => &ExtensionGroupFiles,
                 GroupBy::Date => &CreationDateGroupFiles {
-                    period: DatePeriod::Day,
+                    period: args.date_format.into(),
                 },
             };
 
             app.group_files(
                 &args.source,
-                &args.output,
+                &args.output(),
                 args.recursive,
                 strategy,
                 name_transformation,
