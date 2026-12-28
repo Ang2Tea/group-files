@@ -1,0 +1,11 @@
+[package]
+name = "group-files-outbound"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+group-files-contracts = { path = "../group-files-contracts" }
+
+thiserror = { workspace = true }
+
+jiff = "1.1.1"
